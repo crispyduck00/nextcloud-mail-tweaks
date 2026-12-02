@@ -273,7 +273,7 @@
   }
 
   function start() {
-    const settings = window.OCP?.InitialState?.loadState('mailaccountcolors', 'appearance', null);
+    const settings = window.OCP?.InitialState?.loadState('mailtweaks', 'appearance', null);
     if (!settings) return;
 
     const colors = keyedMap(settings.account_colors);

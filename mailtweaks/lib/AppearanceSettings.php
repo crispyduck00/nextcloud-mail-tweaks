@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\MailAccountColors;
+namespace OCA\MailTweaks;
 
 final class AppearanceSettings {
 	private const DEFAULTS = [

@@ -8,7 +8,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = "mailaccountcolors"
+APP = "mailtweaks"
 APP_FILES = (
     "appinfo/info.xml",
     "css/mail-appearance.css",
@@ -32,7 +32,8 @@ def build_zip() -> Path:
         "README.md": "README.md",
         "CHANGELOG.md": "CHANGELOG.md",
         "DEVELOPMENT.md": "DEVELOPMENT.md",
-        "examples/mailaccountcolors.config.php": "examples/mailaccountcolors.config.php",
+        "scripts/migrate-legacy.sh": "scripts/migrate-legacy.sh",
+        "examples/mailtweaks.config.php": "examples/mailtweaks.config.php",
     })
 
     destination = ROOT / "dist" / f"mail-tweaks-v{version}.zip"

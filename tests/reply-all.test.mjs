@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 
-const script = readFileSync(new URL('../mailaccountcolors/js/mail-appearance.js', import.meta.url), 'utf8')
+const script = readFileSync(new URL('../mailtweaks/js/mail-appearance.js', import.meta.url), 'utf8')
 const accountAddress = 'support@team.example.invalid'
 const alias = 'help@team.example.invalid'
 const teammate = 'billing@team.example.invalid'
@@ -40,7 +40,7 @@ function installAsset(aliases, replyTo = []) {
       OCP: {
         InitialState: {
           loadState(id, key) {
-            assert.equal(id, 'mailaccountcolors')
+            assert.equal(id, 'mailtweaks')
             assert.equal(key, 'appearance')
             return { reply_all_aliases: aliases }
           },

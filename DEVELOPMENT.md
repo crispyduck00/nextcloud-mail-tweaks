@@ -6,12 +6,12 @@ Mail Tweaks started as a way to tell multiple accounts apart in the unified inbo
 
 | Path | Role |
 |---|---|
-| `mailaccountcolors/appinfo/info.xml` | App name, release version, compatibility, and legacy app ID. |
-| `mailaccountcolors/lib/AppInfo/Application.php` | Registers the template-rendering listener. |
-| `mailaccountcolors/lib/Listener/MailAssetsListener.php` | Loads validated system configuration and serves the assets on authenticated Mail pages. |
-| `mailaccountcolors/lib/AppearanceSettings.php` | Defaults and validation for the `mailaccountcolors` configuration key. |
-| `mailaccountcolors/js/mail-appearance.js` | Reads the Vue 2 components, adds UI controls, and hooks Pinia actions during reply-all draft creation. |
-| `mailaccountcolors/css/mail-appearance.css` | Applies account accents, tints, and floating-composer styles. |
+| `mailtweaks/appinfo/info.xml` | App name, release version, compatibility, and app ID. |
+| `mailtweaks/lib/AppInfo/Application.php` | Registers the template-rendering listener. |
+| `mailtweaks/lib/Listener/MailAssetsListener.php` | Loads validated system configuration and serves the assets on authenticated Mail pages. |
+| `mailtweaks/lib/AppearanceSettings.php` | Defaults and validation for the `mailtweaks` configuration key. |
+| `mailtweaks/js/mail-appearance.js` | Reads the Vue 2 components, adds UI controls, and hooks Pinia actions during reply-all draft creation. |
+| `mailtweaks/css/mail-appearance.css` | Applies account accents, tints, and floating-composer styles. |
 
 The app stores its settings in Nextcloud's configuration files. Nextcloud handles app registration and draft storage through its normal mechanisms. There is no separate database schema, background job, or frontend build.
 
@@ -22,9 +22,9 @@ The frontend depends on CSS classes, Vue 2 component names, and Pinia actions fr
 Run the syntax and behavior checks with Node.js 20 or newer. Use the same PHP version as your Nextcloud instance for PHP linting.
 
 ```sh
-node --check mailaccountcolors/js/mail-appearance.js
+node --check mailtweaks/js/mail-appearance.js
 node --test tests/*.test.mjs
-find mailaccountcolors/lib examples -name '*.php' -exec php -l {} \;
+find mailtweaks/lib examples -name '*.php' -exec php -l {} \;
 ```
 
 The JavaScript tests exercise the asset through synthetic page and store objects. For the integration check, install the app on a test instance with two sample accounts.
@@ -41,7 +41,7 @@ Update `appinfo/info.xml` and the changelog for the release. The package script 
 
 ```sh
 python3 scripts/package.py
-unzip -t dist/mail-tweaks-v1.4.0.zip
+unzip -t dist/mail-tweaks-v1.5.0.zip
 ```
 
-The ZIP contains the installable app directory, a sample configuration, the README, and the changelog. When adding a file the app needs at runtime, include it in the package file list. Tag the release commit with the corresponding version, for example `v1.4.0`.
+The ZIP contains the installable app directory, a sample configuration, the README, and the changelog. When adding a file the app needs at runtime, include it in the package file list. Tag the release commit with the corresponding version, for example `v1.5.0`.

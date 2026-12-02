@@ -13,26 +13,34 @@ The add-on targets **Nextcloud 35** with **Mail 5.13.5**. Composer sizing and wi
 
 ## Install
 
-1. Enable the Mail app in Nextcloud. Extract the Mail Tweaks install ZIP, or use the `mailaccountcolors` directory from this repository.
-2. Copy the complete `mailaccountcolors` directory into a configured Nextcloud apps directory, such as `custom_apps/`.
+1. Enable the Mail app in Nextcloud. Extract the Mail Tweaks install ZIP, or use the `mailtweaks` directory from this repository.
+2. Copy the complete `mailtweaks` directory into a configured Nextcloud apps directory, such as `custom_apps/`.
 3. Optionally install the sample configuration as described below.
 4. From the Nextcloud installation directory, run the following command as the web server user. This example uses `www-data`.
 
    ```sh
-   sudo -u www-data php occ app:enable mailaccountcolors
+   sudo -u www-data php occ app:enable mailtweaks
    ```
 
 5. Reload Nextcloud Mail in your browser.
 
 ### Upgrade from Mail Account Colors
 
-The app is listed as **Mail Tweaks** and uses the existing `mailaccountcolors` app ID. Use `sudo -u www-data php occ app:getpath mailaccountcolors` to locate the installed copy. Disable it with `sudo -u www-data php occ app:disable mailaccountcolors`, move the old app directory to a backup location outside Nextcloud's apps directories, and copy the new directory to its place. Enable it again using the install command.
+Version 1.5.0 uses the app ID `mailtweaks`, the PHP namespace `MailTweaks`, and the configuration file `config/mailtweaks.config.php` with a `mailtweaks` key.
 
-Keep your existing `config/mailaccountcolors.config.php`. If you relied on built-in color or alias mappings from an earlier version, add those entries to your local config before upgrading. Starting with 1.4.0, the built-in color and alias maps are empty.
+To move from `mailaccountcolors`, extract the install ZIP outside Nextcloud and run the included migration script as root. Supply your Nextcloud installation path and the extracted `mailtweaks` directory.
+
+```sh
+bash scripts/migrate-legacy.sh /var/www/nextcloud /tmp/mail-tweaks-1.5.0/mailtweaks
+```
+
+The script requires the old `config/mailaccountcolors.config.php`. It copies its settings into the new configuration key, validates PHP files, and backs up the old app and configuration under `/root`. It enables the new app before archiving the old files. On enable failure, it restores the old app. After a successful switch, it removes the old app's standard registration keys through `occ`. The web server user defaults to `www-data` and can be overridden with `MAIL_TWEAKS_WEB_USER`.
+
+If you relied on built-in mappings in an early release, add those values to the old configuration before migrating. Color and alias maps have empty defaults starting with 1.4.0.
 
 ## Configure
 
-Copy the [sample configuration](examples/mailaccountcolors.config.php) to `config/mailaccountcolors.config.php` in your Nextcloud installation and replace the example values. You can also set the `mailaccountcolors` key in your main Nextcloud configuration.
+Copy the [sample configuration](examples/mailtweaks.config.php) to `config/mailtweaks.config.php` in your Nextcloud installation and replace the example values. You can also set the `mailtweaks` key in your main Nextcloud configuration.
 
 | Key | Default | Effect |
 |---|---|---|

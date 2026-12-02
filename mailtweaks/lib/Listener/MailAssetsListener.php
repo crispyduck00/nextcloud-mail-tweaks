@@ -4,10 +4,10 @@
 
 declare(strict_types=1);
 
-namespace OCA\MailAccountColors\Listener;
+namespace OCA\MailTweaks\Listener;
 
-use OCA\MailAccountColors\AppInfo\Application;
-use OCA\MailAccountColors\AppearanceSettings;
+use OCA\MailTweaks\AppInfo\Application;
+use OCA\MailTweaks\AppearanceSettings;
 use OCP\AppFramework\Http\Events\BeforeTemplateRenderedEvent;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\EventDispatcher\Event;

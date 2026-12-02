@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 $CONFIG = [
-	'mailaccountcolors' => [
+	'mailtweaks' => [
 		// Exact account addresses take priority over domain colors.
 		'account_colors' => [
 			'projects@example.invalid' => '#1765b2',

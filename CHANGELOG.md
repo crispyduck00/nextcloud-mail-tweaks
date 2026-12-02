@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- Changed the app ID and configuration key to `mailtweaks`, the PHP namespace to `MailTweaks`, and the configuration filename to `mailtweaks.config.php`.
+- Added a migration script that carries existing local settings into the new app and backs up the legacy installation.
+
 ## 1.4.0
 
 - Renamed the app to Mail Tweaks and kept the `mailaccountcolors` app ID for existing installations.
