@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>mailaccountcolors</id>
+    <name>Mail Tweaks</name>
+    <summary>Account colors, composer controls, and quick replies for Nextcloud Mail</summary>
+    <description>An independent add-on for Nextcloud Mail with account colors, composer controls, and quick replies.</description>
+    <version>1.4.0</version>
+    <licence>AGPL-3.0-or-later</licence>
+    <author>crispyduck00</author>
+    <namespace>MailAccountColors</namespace>
+    <category>customization</category>
+    <website>https://github.com/crispyduck00/nextcloud-mail-tweaks</website>
+    <bugs>https://github.com/crispyduck00/nextcloud-mail-tweaks/issues</bugs>
+    <repository>https://github.com/crispyduck00/nextcloud-mail-tweaks</repository>
+    <dependencies>
+        <nextcloud min-version="35" max-version="35"/>
+    </dependencies>
+</info>
